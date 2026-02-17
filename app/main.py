@@ -7,6 +7,10 @@ def main():
     command = input()
     if command == "exit":
         sys.exit()
+    if command[:5] == "echo ":
+        # Prints the text after "echo "
+        print(command[5:])
+        return main()
     ## Prints the "<command>: command not found" message
     print(f"{command}: command not found")
     return main()
