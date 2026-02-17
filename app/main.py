@@ -16,7 +16,7 @@ def main():
             # Prints the type of the command after "type "
             print(f"{command[5:]} is a shell builtin")
         else:
-            print(f"{command[5:]}: command not found")
+            print(f"{command[5:]}: not found")
         return main()
     ## Prints the "<command>: command not found" message
     print(f"{command}: command not found")
