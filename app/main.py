@@ -11,6 +11,13 @@ def main():
         # Prints the text after "echo "
         print(command[5:])
         return main()
+    if command[:5] == "type ":
+        if command[5:] in ["echo", "exit", "type"]:
+            # Prints the type of the command after "type "
+            print(f"{command[5:]} is a shell builtin")
+        else:
+            print(f"{command}: command not found")
+        return main()
     ## Prints the "<command>: command not found" message
     print(f"{command}: command not found")
     return main()
