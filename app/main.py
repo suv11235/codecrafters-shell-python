@@ -19,7 +19,7 @@ def main():
             print(f"{command}: command not found")
         return main()
     ## Prints the "<command>: command not found" message
-    print(f"{command}: command not found")
+    print(f"{command[5:]}: command not found")
     return main()
 
 
