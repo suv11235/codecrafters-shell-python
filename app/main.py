@@ -37,7 +37,7 @@ def main():
         for directory in path_env.split(":"):
             full_path = os.path.join(directory, cmd)
             if os.path.isfile(full_path) and os.access(full_path, os.X_OK): #Checking if the file exists and is executable
-                subprocess.run([full_path, *args])
+                subprocess.run([cmd, *args], executable=full_path)
                 return main()
         print(f"{cmd}: command not found")
         return main()
