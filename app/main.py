@@ -1,5 +1,5 @@
 import sys
-
+import os
 
 def main():
     sys.stdout.write("$ ")
@@ -12,11 +12,19 @@ def main():
         print(command[5:])
         return main()
     if command[:5] == "type ":
-        if command[5:] in ["echo", "exit", "type"]:
+        cmd = command[5:]
+        if cmd in ["echo", "exit", "type"]:
             # Prints the type of the command after "type "
-            print(f"{command[5:]} is a shell builtin")
+            print(f"{cmd} is a shell builtin")
         else:
-            print(f"{command[5:]}: not found")
+            path_env = os.environ.get("PATH", "")
+            for directory in path_env.split(":"):
+                full_path = os.path.join(directory, cmd)
+                if os.path.isfile(full_path) and os.access(full_path, os.X_OK): #Checking if the file exists and is executable
+                    print(f"{cmd} is {full_path}")
+                    break
+            else:
+                print(f"{cmd}: not found")
         return main()
     ## Prints the "<command>: command not found" message
     print(f"{command}: command not found")
