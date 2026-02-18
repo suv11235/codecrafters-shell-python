@@ -1,5 +1,6 @@
-import sys
 import os
+import subprocess
+import sys
 
 def main():
     sys.stdout.write("$ ")
@@ -25,6 +26,20 @@ def main():
                     break
             else:
                 print(f"{cmd}: not found")
+        return main()
+    parts = command.split()
+    if parts:
+        cmd = parts[0]
+        args = parts[1:]
+        if cmd in ["echo", "exit", "type"]:
+            return main()
+        path_env = os.environ.get("PATH", "")
+        for directory in path_env.split(":"):
+            full_path = os.path.join(directory, cmd)
+            if os.path.isfile(full_path) and os.access(full_path, os.X_OK): #Checking if the file exists and is executable
+                subprocess.run([full_path, *args])
+                return main()
+        print(f"{cmd}: command not found")
         return main()
     ## Prints the "<command>: command not found" message
     print(f"{command}: command not found")
